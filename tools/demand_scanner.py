@@ -29,7 +29,7 @@ NEED_TERMS = [
 HEADERS = {"User-Agent": "NexoraDemandScanner/1.0 (public RSS research)"}
 
 def clean(value: str) -> str:
-    return re.sub(r"\\s+", " ", html.unescape(value or "")).strip()
+    return re.sub(r"\s+", " ", html.unescape(value or "")).strip()
 
 def fetch_query(job):
     market, term = job
