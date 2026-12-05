@@ -1,33 +1,38 @@
 # Nexora Autonomous Business Agent V1
 
 ## Objective
-Find global business opportunities with a revenue-first filter and minimum operating cost. Initial target: up to 50 public demand signals per daily run.
+Find global business opportunities with a revenue-first filter and minimum operating cost. Initial target: up to 50 public demand signals per daily run. For the strongest signals, prepare evidence-linked one-hour business launch workplans.
 
-## Architecture
-1. Demand ingestion: public RSS across 10 countries and 5 demand themes.
-2. Evidence store: timestamped JSON and Markdown reports in reports/.
-3. Deduplication and ranking: URL deduplication and transparent heuristic score. Scores are prioritisation hints, not probabilities.
-4. Validation queue (next module): verify problem evidence, competitor evidence, pricing evidence, and customer discovery.
-5. Business model builder (next module): conservative revenue/cost assumptions, unit economics, break-even, risks, and citations.
-6. Approval gate: no paid services, outreach, account creation, ads, contracts, or payments without explicit owner approval.
-7. Revenue tracking: count verified receipts as revenue; keep projections separate.
+## Current modules
+1. **Demand scanner** (`tools/demand_scanner.py`): public Google News RSS searches across 10 countries and 5 demand themes (50 query combinations), URL deduplication, heuristic ranking, JSON and Markdown evidence reports.
+2. **Business launch planner** (`tools/business_launch_planner.py`): converts the highest-ranked signals into up to 5 one-hour launch workplans. It classifies broad service categories, preserves source evidence, lists customer validation, competitor/pricing research, capability mapping, demo creation, testing, and approval gates.
+3. **Tests** (`tests/test_business_launch_planner.py`): basic tests for classification, unknown categories, evidence preservation, and approval gates.
+
+## One-hour workplan
+- 00–10: define one narrow customer problem from the evidence.
+- 10–20: research 3 competitors and source-backed pricing.
+- 20–30: map delivery tasks, available tools, human effort, and capability gaps.
+- 30–40: draft a scoped offer and evidence-based price hypothesis.
+- 40–50: create a demo/landing-page draft and test the customer journey.
+- 50–60: prepare 5 public-source prospects and outreach drafts; pause for owner approval before sending.
+
+This is a target workflow, not a guarantee that a fully operational business can be launched in 60 minutes. External dependencies, verification, legal requirements, and customer validation may take longer.
 
 ## Daily run
-GitHub Actions runs at 02:30 UTC (08:00 India Standard Time) and can be started manually. Reports are uploaded as workflow artifacts. The scanner uses Python standard library and Google News RSS; no paid API key is required.
-
-## Guardrails
-- A public article or search result is a lead, not proof of demand.
-- Never invent customer counts, market size, competitor prices, or profit.
-- Label estimates and assumptions clearly.
-- Do not scrape private accounts or bypass access controls.
-- Do not contact prospects, spend money, publish campaigns, or accept terms without owner approval.
-- If fewer than 50 unique signals are available, report the actual count; never fabricate the remainder.
+GitHub Actions is configured for 02:30 UTC (08:00 India Standard Time) and manual dispatch. It runs tests, scans public RSS, creates up to 5 workplans, and uploads reports as artifacts. No paid API key is required.
 
 ## Next build sequence
-1. Improve signal quality and relevance checks.
-2. Add competitor and pricing evidence collector.
-3. Add opportunity scorecard: demand evidence, willingness-to-pay evidence, competition, delivery cost, regulation, time-to-first-sale.
-4. Add business model and unit-economics generator.
-5. Add owner review dashboard and approval queue.
-6. Add customer lead research and approved outreach.
-7. Add revenue reconciliation and daily alerts.
+1. Add source-backed competitor and pricing research.
+2. Add a service capability registry so the planner can distinguish available, buildable, partner-dependent, and blocked services.
+3. Add conservative unit economics, cost ceilings, and break-even calculations.
+4. Add public business prospect research and a review queue.
+5. Add owner dashboard, approval workflow, and verified revenue reconciliation.
+
+## Guardrails
+- Public articles are unvalidated leads, not proof of willingness to pay.
+- Never invent customer counts, market size, competitor prices, or profit.
+- Label estimates and assumptions clearly; do not fabricate missing signals.
+- Do not scrape private accounts or bypass access controls.
+- No paid services, provider commitments, account creation, ads, contracts, payments, or outreach without explicit owner approval.
+- A plan is not a launched business. Only mark launch-ready after customer demand, delivery capability, pricing, demo, and operational checks pass.
+- Count verified receipts as revenue; keep projections separate.
