@@ -810,7 +810,7 @@ body.workspace-mode .workspace-exit{display:block}
 .nx-bg-emblem{
  position:fixed;z-index:0;pointer-events:none;left:50%;top:50%;
  width:min(72vw,760px);aspect-ratio:1;border-radius:50%;
- transform:translate(-50%,-50%);opacity:.105;
+ transform:translate3d(-50%,calc(-50% + var(--nx-scroll-y, 0px)),0);opacity:.105;
  display:grid;place-items:center;filter:drop-shadow(0 0 34px rgba(69,160,255,.55));
  animation:nxEmblemDrift 19s ease-in-out infinite;
 }
@@ -1506,6 +1506,23 @@ function deleteBusinessTask(index){
  const tasks=readBusinessTasks();tasks.splice(index,1);
  try{localStorage.setItem(businessTaskKey(),JSON.stringify(tasks));renderBusinessTasks();}catch(e){}
 }
+
+/* Let the translucent Nexora emblem travel downward with page scrolling. */
+(function(){
+ const emblem=document.querySelector('.nx-bg-emblem');
+ if(!emblem || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ let queued=false;
+ const update=()=>{
+   if(queued)return;queued=true;
+   requestAnimationFrame(()=>{
+     const shift=Math.min(window.scrollY*0.22,1100);
+     emblem.style.setProperty('--nx-scroll-y',shift+'px');
+     queued=false;
+   });
+ };
+ window.addEventListener('scroll',update,{passive:true});
+ update();
+})();
 
 buildBusinesses();
 
