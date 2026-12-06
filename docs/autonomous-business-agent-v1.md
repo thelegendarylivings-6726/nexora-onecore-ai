@@ -6,7 +6,10 @@ Find global business opportunities with a revenue-first filter and minimum opera
 ## Current modules
 1. **Demand scanner** (`tools/demand_scanner.py`): public Google News RSS searches across 10 countries and 5 demand themes (50 query combinations), URL deduplication, heuristic ranking, JSON and Markdown evidence reports.
 2. **Business launch planner** (`tools/business_launch_planner.py`): converts the highest-ranked signals into up to 5 one-hour launch workplans. It classifies broad service categories, preserves source evidence, lists customer validation, competitor/pricing research, capability mapping, demo creation, testing, and approval gates.
-3. **Tests** (`tests/test_business_launch_planner.py`): basic tests for classification, unknown categories, evidence preservation, and approval gates.
+3. **Capability registry** (`config/service_capabilities.json`): distinguishes available, buildable, partner-dependent, and approval-required services.
+4. **Unit economics** (`tools/unit_economics.py`): calculates contribution and break-even from explicitly supplied assumptions; estimates are not actual results.
+5. **Revenue ledger** (`tools/revenue_ledger.py`): separates verified receipts, expenses, refunds, and projections; unverified receipts are rejected.
+6. **Tests** (`tests/`): covers planner gates, finance calculations, and projection-versus-revenue separation.
 
 ## One-hour workplan
 - 00–10: define one narrow customer problem from the evidence.
