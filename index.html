@@ -558,6 +558,7 @@ footer{
     <a href="#home">Home</a>
     <a href="#businesses">50 AI Businesses</a>
     <a href="#capabilities">AI Engine</a>
+    <a href="#pricing">Pricing</a>
     <a href="#how">How It Works</a>
     <a href="#demo">Demo</a>
   </div>
@@ -585,10 +586,10 @@ footer{
 
   <div class="livePanel leftPanel">
     <h4>ONECORE NETWORK</h4>
-    <div class="liveItem"><span>Revenue Agent</span><span class="online">● ACTIVE</span></div>
-    <div class="liveItem"><span>Facilities Agent</span><span class="online">● ACTIVE</span></div>
-    <div class="liveItem"><span>Logistics Agent</span><span class="online">● ACTIVE</span></div>
-    <div class="liveItem"><span>Support Agent</span><span class="online">● ACTIVE</span></div>
+    <div class="liveItem"><span>Revenue Agent</span><span class="online">● REGISTERED</span></div>
+    <div class="liveItem"><span>Facilities Agent</span><span class="online">● REGISTERED</span></div>
+    <div class="liveItem"><span>Logistics Agent</span><span class="online">● REGISTERED</span></div>
+    <div class="liveItem"><span>Support Agent</span><span class="online">● REGISTERED</span></div>
   </div>
 
   <div class="livePanel rightPanel">
@@ -890,7 +891,7 @@ function buildBusinesses(){
    `<div class="num">BUSINESS ${String(i+1).padStart(2,"0")}</div>
     <h3>${b[0]}</h3>
     <p>${b[1]}</p>
-    <div class="status">● AI WORKFLOW READY</div>`;
+    <div class="status">● MODULE REGISTERED</div>`;
    card.onclick=()=>selectBusiness(i,card);
    grid.appendChild(card);
  });
