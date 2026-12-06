@@ -580,6 +580,10 @@ footer{
 .coreWordSecond span:nth-child(1){animation-delay:3.8s}.coreWordSecond span:nth-child(2){animation-delay:4.35s}.coreWordSecond span:nth-child(3){animation-delay:4.9s}.coreWordSecond span:nth-child(4){animation-delay:5.45s}.coreWordSecond span:nth-child(5){animation-delay:6s}.coreWordSecond span:nth-child(6){animation-delay:6.55s}.coreWordSecond span:nth-child(7){animation-delay:7.1s}
 @keyframes letterAssemble{0%{opacity:0;transform:translateY(-55px) scale(.55)}70%{opacity:1;transform:translateY(5px) scale(1.12)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.coreWord span{opacity:1;transform:none;animation:none}}
+/* Reveal supporting labels only after the full wordmark assembles */
+.core .coreTag,.core .coreLabel,.core .coreFoot{opacity:0;animation:coreDetailsReveal .9s ease 7.9s forwards}
+@keyframes coreDetailsReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.core .coreTag,.core .coreLabel,.core .coreFoot{opacity:1;animation:none}}
 /* Text-only Nexora wordmark: remove every button/panel background and enlarge */
 .core{width:min(1100px,98vw);height:300px;top:59%;padding:0;background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;overflow:visible;}
 .core:hover,.core:focus-visible{background:transparent!important;box-shadow:none!important;outline:0!important;filter:none!important}
