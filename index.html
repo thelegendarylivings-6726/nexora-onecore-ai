@@ -1304,7 +1304,23 @@ async function routeOneCoreTask(){
 let authMode="login";
 function openAuth(mode){authMode=mode;document.getElementById("authOverlay").classList.add("open");document.getElementById("authTitle").textContent=mode==="signup"?"Create your OneCore account":"Welcome back";document.getElementById("authDescription").textContent=mode==="signup"?"Create an account for your business workspace.":"Log in to your OneCore workspace.";document.getElementById("authName").style.display=mode==="signup"?"block":"none";document.getElementById("authName").required=mode==="signup";document.getElementById("authPassword").autocomplete=mode==="signup"?"new-password":"current-password";document.getElementById("authSubmit").textContent=mode==="signup"?"CREATE ACCOUNT":"LOG IN";document.getElementById("authMessage").textContent="Secure account service is not connected yet. This preview does not collect or store passwords.";}
 function closeAuth(){document.getElementById("authOverlay").classList.remove("open");}
-function submitAuth(event){event.preventDefault();document.getElementById("authMessage").textContent="Account sign-in is not activated yet. Your details have not been sent or saved. Secure authentication must be connected before accounts can be created.";}
+async function submitAuth(event){
+ event.preventDefault();
+ const box=document.getElementById("authMessage");
+ const email=document.getElementById("authEmail").value.trim();
+ const password=document.getElementById("authPassword").value;
+ const name=document.getElementById("authName").value.trim();
+ if(!window.oneCoreAuth){box.textContent="Google/Firebase setup is pending. No account details were sent.";return;}
+ box.textContent="Connecting securely…";
+ try{
+   const result=authMode==="signup"
+     ? await window.oneCoreAuth.signup(email,password,name)
+     : await window.oneCoreAuth.login(email,password);
+   box.textContent="Signed in successfully: "+result.email;
+   document.body.classList.add("workspace-mode");
+   closeAuth();
+ }catch(error){box.textContent=window.oneCoreAuth.friendlyError(error);}
+}
 
 buildBusinesses();
 
@@ -1332,11 +1348,52 @@ function previewWorkspaceTheme(){
  if(!notice){notice=document.createElement("button");notice.id="workspacePreviewNotice";notice.className="workspace-exit";notice.type="button";notice.textContent="Exit workspace preview";notice.onclick=()=>document.body.classList.remove("workspace-mode");document.body.appendChild(notice);}
 }
 
-function startSocialLogin(provider){
+async function startSocialLogin(provider){
  const box=document.getElementById("authMessage");
- if(box) box.textContent=provider+" sign-in button is ready in the interface. Secure OAuth credentials and provider callback are not configured yet, so no account sign-in will be attempted.";
+ if(provider!=="Google"){box.textContent=provider+" sign-in is not enabled yet. Google and email sign-in are being configured first.";return;}
+ if(!window.oneCoreAuth){box.textContent="Google sign-in setup is pending. No sign-in attempt was made.";return;}
+ box.textContent="Opening secure Google sign-in…";
+ try{
+   const result=await window.oneCoreAuth.google();
+   box.textContent="Signed in successfully: "+result.email;
+   document.body.classList.add("workspace-mode");
+   closeAuth();
+ }catch(error){box.textContent=window.oneCoreAuth.friendlyError(error);}
 }
 </script>
 
-</body>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+// Replace these values with the Web App config from Firebase Console.
+const firebaseConfig = {
+  apiKey: "YOUR_FIREBASE_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  appId: "YOUR_FIREBASE_APP_ID"
+};
+const configured = Object.values(firebaseConfig).every(v => v && !v.startsWith("YOUR_"));
+if (configured) {
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const googleProvider = new GoogleAuthProvider();
+  googleProvider.setCustomParameters({ prompt: "select_account" });
+  window.oneCoreAuth = {
+    google: async () => { const r = await signInWithPopup(auth, googleProvider); return { email: r.user.email, name: r.user.displayName }; },
+    signup: async (email,password,name) => { const r = await createUserWithEmailAndPassword(auth,email,password); if(name) await updateProfile(r.user,{displayName:name}); return { email:r.user.email, name:r.user.displayName }; },
+    login: async (email,password) => { const r = await signInWithEmailAndPassword(auth,email,password); return { email:r.user.email, name:r.user.displayName }; },
+    friendlyError: e => ({
+      "auth/unauthorized-domain":"Add nexora-onecore-ai.vercel.app to Firebase Authentication → Settings → Authorized domains.",
+      "auth/popup-closed-by-user":"Google sign-in window was closed before completion.",
+      "auth/operation-not-allowed":"Enable Google provider in Firebase Authentication → Sign-in method.",
+      "auth/invalid-credential":"Email or password is incorrect.",
+      "auth/email-already-in-use":"This email already has an account. Log in instead.",
+      "auth/weak-password":"Use a password with at least 6 characters."
+    }[e.code] || (e.message || "Authentication failed. Please try again."))
+  };
+}
+</script>
+\n</body>
 </html>
