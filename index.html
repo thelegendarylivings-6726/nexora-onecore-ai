@@ -580,6 +580,19 @@ footer{
 .coreWordSecond span:nth-child(1){animation-delay:3.8s}.coreWordSecond span:nth-child(2){animation-delay:4.35s}.coreWordSecond span:nth-child(3){animation-delay:4.9s}.coreWordSecond span:nth-child(4){animation-delay:5.45s}.coreWordSecond span:nth-child(5){animation-delay:6s}.coreWordSecond span:nth-child(6){animation-delay:6.55s}.coreWordSecond span:nth-child(7){animation-delay:7.1s}
 @keyframes letterAssemble{0%{opacity:0;transform:translateY(-55px) scale(.55)}70%{opacity:1;transform:translateY(5px) scale(1.12)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.coreWord span{opacity:1;transform:none;animation:none}}
+/* Text-only Nexora wordmark: remove every button/panel background and enlarge */
+.core{width:min(1100px,98vw);height:300px;top:59%;padding:0;background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;overflow:visible;}
+.core:hover,.core:focus-visible{background:transparent!important;box-shadow:none!important;outline:0!important;filter:none!important}
+.core:before,.core:after{display:none!important;content:none!important}
+.coreWordmark{inset:0;gap:20px}
+.coreWord{gap:clamp(4px,.8vw,13px)}
+.coreWord span{font-size:clamp(54px,8vw,104px);text-shadow:0 0 14px #42dcff,0 0 38px #009dff}
+.coreWordSecond span{font-size:clamp(46px,6.8vw,88px)}
+.core .coreTag{top:-12px;font-size:12px}
+.core .coreLabel{bottom:-10px;font-size:12px}
+.core .coreFoot{bottom:-38px;font-size:9px}
+@media(max-width:900px){.core{width:98vw;height:250px;top:57%}.coreWord{gap:4px}.coreWord span{font-size:clamp(40px,8.5vw,70px)}.coreWordSecond span{font-size:clamp(34px,7.2vw,60px)}}
+@media(max-width:600px){.core{width:100vw;height:190px;top:55%}.coreWordmark{gap:14px}.coreWord{gap:2px}.coreWord span{font-size:clamp(31px,9vw,48px)}.coreWordSecond span{font-size:clamp(27px,7.7vw,42px)}.core .coreTag{top:-8px;font-size:8px}.core .coreLabel{bottom:-5px;font-size:8px}.core .coreFoot{bottom:-25px;font-size:6px}}
 /* Wordmark focus: remove circular core and orbit graphics */
 .core{width:min(680px,90vw);height:230px;top:59%;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
 .core:before,.core:after{display:none}
