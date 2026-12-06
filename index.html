@@ -765,6 +765,14 @@ body.workspace-mode footer{color:#c5aeb5!important}
 .workspace-exit{position:fixed;right:18px;bottom:18px;z-index:250;padding:12px 16px;border:1px solid rgba(236,113,132,.55);border-radius:999px;background:#35111e;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);display:none;cursor:pointer;font-weight:700}
 body.workspace-mode .workspace-exit{display:block}
 
+
+.socialAuth{display:grid;gap:9px;margin:0 0 17px}
+.socialBtn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 14px;border-radius:11px;border:1px solid rgba(120,135,155,.35);background:#fff;color:#242936;font-weight:700;font-size:14px;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.socialBtn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.googleMark{font-size:19px;font-weight:800;color:#4285f4}.appleMark{font-size:18px;color:#111}.msMark{font-size:20px;color:#f25022}
+.socialDivider{display:flex;align-items:center;gap:10px;color:#91a0b2;font-size:10px;letter-spacing:1.5px;margin:5px 0}
+.socialDivider:before,.socialDivider:after{content:"";height:1px;background:rgba(130,145,165,.25);flex:1}
+
 </style>
 </head>
 
@@ -784,7 +792,12 @@ body.workspace-mode .workspace-exit{display:block}
 </nav>
 
 
-<div class="authOverlay" id="authOverlay" onclick="if(event.target===this)closeAuth()"><div class="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button class="authClose" onclick="closeAuth()" aria-label="Close">×</button><div class="eyebrow">NEXORA ONECORE ACCOUNT</div><h2 id="authTitle">Welcome back</h2><p id="authDescription">Log in to your OneCore workspace.</p><div class="authTabs"><button class="secondary" type="button" onclick="openAuth('login')">Log in</button><button class="secondary" type="button" onclick="openAuth('signup')">Sign up</button></div><form onsubmit="submitAuth(event)"><input class="authField" id="authName" placeholder="Your name" autocomplete="name" style="display:none"><input class="authField" id="authEmail" type="email" placeholder="Business email" autocomplete="email" required><input class="authField" id="authPassword" type="password" placeholder="Password" autocomplete="current-password" minlength="8" required><button class="primary" id="authSubmit" type="submit" style="width:100%">LOG IN</button></form><button class="secondary" type="button" onclick="previewWorkspaceTheme()" style="width:100%;margin-top:10px">Preview logged-in workspace theme</button><div class="authMessage" id="authMessage">Secure account service is not connected yet. No password is sent or stored by this preview.</div></div></div>
+<div class="authOverlay" id="authOverlay" onclick="if(event.target===this)closeAuth()"><div class="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button class="authClose" onclick="closeAuth()" aria-label="Close">×</button><div class="eyebrow">NEXORA ONECORE ACCOUNT</div><h2 id="authTitle">Welcome back</h2><p id="authDescription">Log in to your OneCore workspace.</p><div class="socialAuth">
+<button type="button" class="socialBtn" onclick="startSocialLogin('Google')"><span class="googleMark">G</span> Continue with Google</button>
+<button type="button" class="socialBtn" onclick="startSocialLogin('Apple')"><span class="appleMark">●</span> Continue with Apple</button>
+<button type="button" class="socialBtn" onclick="startSocialLogin('Microsoft')"><span class="msMark">▦</span> Continue with Microsoft</button>
+<div class="socialDivider"><span>OR CONTINUE WITH EMAIL</span></div>
+</div><div class="authTabs"><button class="secondary" type="button" onclick="openAuth('login')">Log in</button><button class="secondary" type="button" onclick="openAuth('signup')">Sign up</button></div><form onsubmit="submitAuth(event)"><input class="authField" id="authName" placeholder="Your name" autocomplete="name" style="display:none"><input class="authField" id="authEmail" type="email" placeholder="Business email" autocomplete="email" required><input class="authField" id="authPassword" type="password" placeholder="Password" autocomplete="current-password" minlength="8" required><button class="primary" id="authSubmit" type="submit" style="width:100%">LOG IN</button></form><button class="secondary" type="button" onclick="previewWorkspaceTheme()" style="width:100%;margin-top:10px">Preview logged-in workspace theme</button><div class="authMessage" id="authMessage">Secure account service is not connected yet. No password is sent or stored by this preview.</div></div></div>
 
 <section class="hero" id="home">
 <div class="stars"></div>
@@ -1319,6 +1332,10 @@ function previewWorkspaceTheme(){
  if(!notice){notice=document.createElement("button");notice.id="workspacePreviewNotice";notice.className="workspace-exit";notice.type="button";notice.textContent="Exit workspace preview";notice.onclick=()=>document.body.classList.remove("workspace-mode");document.body.appendChild(notice);}
 }
 
+function startSocialLogin(provider){
+ const box=document.getElementById("authMessage");
+ if(box) box.textContent=provider+" sign-in button is ready in the interface. Secure OAuth credentials and provider callback are not configured yet, so no account sign-in will be attempted.";
+}
 </script>
 
 </body>
