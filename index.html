@@ -1387,20 +1387,41 @@ function showBusinessTab(tab,button){
  const panels={
  overview:demo+'<div class="bizDashGrid"><div class="bizDashMetric"><small>Open Tasks</small><strong>08</strong><em>Sample preview</em></div><div class="bizDashMetric"><small>AI Agents</small><strong>04</strong><em>Concept setup</em></div><div class="bizDashMetric"><small>Leads / Requests</small><strong>24</strong><em>Sample preview</em></div><div class="bizDashMetric"><small>Workflow Health</small><strong>—</strong><em>Connect live data</em></div></div><div class="bizDashPanel"><h3>Business workspace</h3><p>'+name+' workspace is ready for configuration. Connect approved business data and integrations before treating any figures or activity as real.</p><ul><li>Review tasks and assign an AI agent</li><li>Set approval rules for external actions</li><li>Connect CRM, email, payments or operations tools as needed</li></ul></div>',
  agents:demo+'<div class="bizDashPanel"><h3>AI Agent Team</h3><ul><li>Research Agent — gathers approved business information</li><li>Operations Agent — prepares and tracks workflows</li><li>Customer Agent — drafts customer responses for review</li><li>Reporting Agent — prepares performance summaries</li></ul><p>Agents are currently presented as configurable concepts. Live execution requires connected tools and permissions.</p></div>',
- tasks:demo+'<div class="bizDashPanel"><h3>Task Queue</h3><ul><li>Review business setup and operating rules — Pending approval</li><li>Connect required data sources — Not connected</li><li>Prepare first workflow — Ready to configure</li></ul><div class="bizDashTask"><input id="bizNewTask" placeholder="Enter a task for this business"><button onclick="addBusinessTask()">Add task</button></div><div id="bizTaskFeedback" style="color:#75e8b0;margin-top:10px;font-size:12px"></div></div>',
+ tasks:'<div class="bizDashPanel"><h3>Task Queue</h3><p>Tasks are saved in this browser for this business workspace. They are not synced to a cloud database or executed automatically.</p><div class="bizDashTask"><input id="bizNewTask" maxlength="240" placeholder="Enter a task for this business"><button onclick="addBusinessTask()">Add task</button></div><div id="bizTaskFeedback" style="color:#75e8b0;margin-top:10px;font-size:12px"></div><div id="bizTaskList" style="margin-top:14px"></div></div>',
  customers:demo+'<div class="bizDashPanel"><h3>Leads & Customers</h3><p>Customer records will appear here after a CRM or approved customer source is connected.</p><ul><li>Lead capture: Not connected</li><li>Customer database: Not connected</li><li>Follow-up queue: Awaiting setup</li></ul></div>',
  finance:demo+'<div class="bizDashPanel"><h3>Financial Overview</h3><p>No actual revenue, expenses, payouts or profit are available yet. Connect verified accounting/payment data to calculate these figures.</p><ul><li>Revenue: Not connected</li><li>Expenses: Not connected</li><li>Net profit: Not calculated</li></ul></div>',
  reports:demo+'<div class="bizDashPanel"><h3>Reports</h3><p>Daily, weekly and monthly reports can be generated after live business data sources are connected.</p><ul><li>Operations report — Awaiting data</li><li>Sales report — Awaiting data</li><li>Financial report — Awaiting data</li></ul></div>',
  settings:'<div class="bizDashPanel"><h3>Business Settings</h3><p>Configure the business workspace and approval requirements.</p><ul><li>Business unit: '+name+'</li><li>External actions: Human approval required</li><li>Data connections: Not configured</li><li>Workspace status: Demo configuration</li></ul></div>'
  };
  body.innerHTML=panels[tab]||panels.overview;
+ if(tab==="tasks")renderBusinessTasks();
 }
+function businessTaskKey(){return "nexora-onecore-tasks-v1-"+activeBusinessIndex;}
+function readBusinessTasks(){
+ try{return JSON.parse(localStorage.getItem(businessTaskKey())||"[]");}catch(e){return [];}
+}
+function renderBusinessTasks(){
+ const list=document.getElementById("bizTaskList");if(!list)return;
+ const tasks=readBusinessTasks();
+ if(!tasks.length){list.innerHTML='<p style="color:#9fb8cf;font-size:13px">No tasks yet. Add the first task above.</p>';return;}
+ list.innerHTML=tasks.map((t,i)=>'<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(82,219,255,.12)"><label style="display:flex;gap:9px;align-items:center;flex:1;min-width:0"><input type="checkbox" '+(t.done?'checked':'')+' onchange="toggleBusinessTask('+i+',this.checked)"><span style="overflow-wrap:anywhere;'+(t.done?'text-decoration:line-through;opacity:.6':'')+'">'+escapeBusinessText(t.text)+'</span></label><button type="button" onclick="deleteBusinessTask('+i+')" style="background:transparent;color:#ff8b8b;border:1px solid rgba(255,139,139,.35);padding:6px 9px;border-radius:7px">Delete</button></div>').join("");
+}
+function escapeBusinessText(value){return String(value).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));}
 function addBusinessTask(){
  const input=document.getElementById("bizNewTask"),feedback=document.getElementById("bizTaskFeedback");
- const task=(input.value||"").trim();
+ const task=(input?.value||"").trim();
  if(!task){feedback.textContent="Please enter a task.";return;}
- feedback.textContent='Task added to this preview session: "'+task+'". It is not yet saved to a live database.';
- input.value="";
+ const tasks=readBusinessTasks();tasks.unshift({text:task,done:false,createdAt:new Date().toISOString()});
+ try{localStorage.setItem(businessTaskKey(),JSON.stringify(tasks));feedback.textContent="Task saved in this browser workspace.";input.value="";renderBusinessTasks();}
+ catch(e){feedback.textContent="Could not save task. Browser storage may be full or disabled.";}
+}
+function toggleBusinessTask(index,done){
+ const tasks=readBusinessTasks();if(!tasks[index])return;tasks[index].done=!!done;
+ try{localStorage.setItem(businessTaskKey(),JSON.stringify(tasks));renderBusinessTasks();}catch(e){}
+}
+function deleteBusinessTask(index){
+ const tasks=readBusinessTasks();tasks.splice(index,1);
+ try{localStorage.setItem(businessTaskKey(),JSON.stringify(tasks));renderBusinessTasks();}catch(e){}
 }
 
 buildBusinesses();
