@@ -595,6 +595,14 @@ footer{
 @media(max-width:900px){.core{width:190px;height:190px;top:57%}.coreN{font-size:56px;inset:25px}.coreLabel{bottom:34px;font-size:8px}.coreTag{top:18px;font-size:7px}.coreFoot{bottom:17px;font-size:5px}}
 @media(max-width:600px){.core{top:55%;width:175px;height:175px}.coreN{font-size:52px}}
 
+
+.process .step{padding:0 0 25px;overflow:hidden}
+.process .stepPhoto{height:150px;margin:0 0 20px;border-radius:19px 19px 0 0;overflow:hidden}
+.process .stepPhoto img{width:100%;height:100%;display:block;object-fit:cover;filter:saturate(.85) brightness(.82);transition:transform .45s ease,filter .45s ease}
+.process .step:hover .stepPhoto img{transform:scale(1.05);filter:saturate(1.08) brightness(1)}
+.process .stepNum,.process .step h3,.process .step p{margin-left:25px;margin-right:25px}
+.process .stepNum{margin-top:0}
+
 </style>
 </head>
 
@@ -823,24 +831,28 @@ footer{
 
 <div class="process">
   <div class="step">
+    <div class="stepPhoto"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=85" alt="Understand workflow" loading="lazy"></div>
     <div class="stepNum">01</div>
     <h3>Understand</h3>
     <p>Map the current workflow, requests, teams and operational bottlenecks.</p>
   </div>
 
   <div class="step">
+    <div class="stepPhoto"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="Design workflow" loading="lazy"></div>
     <div class="stepNum">02</div>
     <h3>Design</h3>
     <p>Create an AI workflow concept tailored to the approved business process.</p>
   </div>
 
   <div class="step">
+    <div class="stepPhoto"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=85" alt="Connect workflow" loading="lazy"></div>
     <div class="stepNum">03</div>
     <h3>Connect</h3>
     <p>Integrate approved systems, APIs and data sources where required.</p>
   </div>
 
   <div class="step">
+    <div class="stepPhoto"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85" alt="Operate workflow" loading="lazy"></div>
     <div class="stepNum">04</div>
     <h3>Operate</h3>
     <p>Run the workflow with verification and human approval for sensitive actions.</p>
