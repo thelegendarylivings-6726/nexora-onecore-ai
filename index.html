@@ -572,15 +572,22 @@ footer{
 .core{border:1px solid rgba(104,230,255,.75);color:inherit;font:inherit;cursor:pointer;padding:0;appearance:none;transition:filter .25s,box-shadow .25s}
 .core:hover,.core:focus-visible{filter:brightness(1.2);box-shadow:0 0 34px rgba(58,180,255,.85),0 0 110px rgba(40,112,220,.5);outline:2px solid rgba(130,220,255,.8);outline-offset:9px}
 .coreLabel{white-space:nowrap}
-.coreWordmark{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;pointer-events:none}
-.coreWord{display:flex;align-items:center;justify-content:center;gap:1px;white-space:nowrap}
-.coreWord span{display:inline-block;font-size:clamp(17px,2.1vw,25px);font-weight:950;font-style:italic;letter-spacing:1px;color:#f4fdff;text-shadow:0 0 8px #42dcff,0 0 22px #009dff;opacity:0;transform:translateY(-38px) rotate(-35deg) scale(.25);animation:letterAssemble .72s cubic-bezier(.18,.8,.22,1.25) forwards}
-.coreWordSecond span{font-size:clamp(14px,1.8vw,21px);color:#9ceeff}
-.coreWord span:nth-child(1){animation-delay:.25s}.coreWord span:nth-child(2){animation-delay:.42s}.coreWord span:nth-child(3){animation-delay:.59s}.coreWord span:nth-child(4){animation-delay:.76s}.coreWord span:nth-child(5){animation-delay:.93s}.coreWord span:nth-child(6){animation-delay:1.10s}
-.coreWordSecond span:nth-child(1){animation-delay:1.27s}.coreWordSecond span:nth-child(2){animation-delay:1.44s}.coreWordSecond span:nth-child(3){animation-delay:1.61s}.coreWordSecond span:nth-child(4){animation-delay:1.78s}.coreWordSecond span:nth-child(5){animation-delay:1.95s}.coreWordSecond span:nth-child(6){animation-delay:2.12s}.coreWordSecond span:nth-child(7){animation-delay:2.29s}
-@keyframes letterAssemble{65%{opacity:1;transform:translateY(4px) rotate(5deg) scale(1.16)}100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+.coreWordmark{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;pointer-events:none;width:100%}
+.coreWord{display:flex;align-items:center;justify-content:center;gap:clamp(2px,.5vw,8px);white-space:nowrap}
+.coreWord span{display:inline-block;font-size:clamp(30px,4.2vw,54px);font-weight:950;font-style:italic;letter-spacing:1px;color:#f4fdff;text-shadow:0 0 10px #42dcff,0 0 28px #009dff;opacity:0;transform:translateY(-55px) scale(.55);animation:letterAssemble 1.05s cubic-bezier(.2,.75,.2,1) forwards}
+.coreWordSecond span{font-size:clamp(25px,3.5vw,44px);color:#9ceeff}
+.coreWord span:nth-child(1){animation-delay:.5s}.coreWord span:nth-child(2){animation-delay:1.05s}.coreWord span:nth-child(3){animation-delay:1.6s}.coreWord span:nth-child(4){animation-delay:2.15s}.coreWord span:nth-child(5){animation-delay:2.7s}.coreWord span:nth-child(6){animation-delay:3.25s}
+.coreWordSecond span:nth-child(1){animation-delay:3.8s}.coreWordSecond span:nth-child(2){animation-delay:4.35s}.coreWordSecond span:nth-child(3){animation-delay:4.9s}.coreWordSecond span:nth-child(4){animation-delay:5.45s}.coreWordSecond span:nth-child(5){animation-delay:6s}.coreWordSecond span:nth-child(6){animation-delay:6.55s}.coreWordSecond span:nth-child(7){animation-delay:7.1s}
+@keyframes letterAssemble{0%{opacity:0;transform:translateY(-55px) scale(.55)}70%{opacity:1;transform:translateY(5px) scale(1.12)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.coreWord span{opacity:1;transform:none;animation:none}}
-
+/* Wordmark focus: remove circular core and orbit graphics */
+.core{width:min(680px,90vw);height:230px;top:59%;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+.core:before,.core:after{display:none}
+.core .coreTag{top:4px;font-size:10px}
+.core .coreLabel{bottom:8px;font-size:10px}
+.core .coreFoot{bottom:-18px;font-size:8px}
+@media(max-width:900px){.core{width:90vw;height:190px;top:57%}}
+@media(max-width:600px){.core{width:96vw;height:155px;top:55%}.coreWordmark{gap:8px}.coreWord{gap:2px}.coreWord span{font-size:clamp(23px,7vw,34px)}.coreWordSecond span{font-size:clamp(20px,6vw,29px)}.core .coreTag{top:0;font-size:8px}.core .coreLabel{bottom:0;font-size:8px}.core .coreFoot{bottom:-16px;font-size:6px}}
 /* AI COMMAND CENTER — visual refresh */
 .core{
   width:270px;height:270px;top:59%;
@@ -936,7 +943,6 @@ body.workspace-mode .workspace-exit{display:block}
   </div>
 
   <button class="core" type="button" onclick="launchOneCoreFromHub()" aria-label="Open OneCore task router">
-    <span class="coreOrbit orbitOne"></span><span class="coreOrbit orbitTwo"></span>
     <span class="coreWordmark" aria-label="Nexora OneCore">
       <span class="coreWord"><span>N</span><span>E</span><span>X</span><span>O</span><span>R</span><span>A</span></span>
       <span class="coreWord coreWordSecond"><span>O</span><span>N</span><span>E</span><span>C</span><span>O</span><span>R</span><span>E</span></span>
