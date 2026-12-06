@@ -9,11 +9,11 @@ class OneCoreModuleContractTests(unittest.TestCase):
     def setUpClass(cls):
         cls.api = (ROOT / "api" / "onecore.js").read_text(encoding="utf-8")
         cls.page = (ROOT / "index.html").read_text(encoding="utf-8")
-        cls.api_names = set(re.findall(r'^\\s{2}"([^"]+)":', cls.api, re.M))
-        block = re.search(r'const businesses=\\[(.*?)\\n\\];', cls.page, re.S)
+        cls.api_names = set(re.findall(r'^\s{2}"([^"]+)":', cls.api, re.M))
+        block = re.search(r'const businesses=\[(.*?)\n\];', cls.page, re.S)
         if not block:
             raise AssertionError("Frontend business registry was not found")
-        cls.page_names = set(re.findall(r'^\\s*\\["([^"]+)"\\s*,', block.group(1), re.M))
+        cls.page_names = set(re.findall(r'^\s*\["([^"]+)"\s*,', block.group(1), re.M))
 
     def test_backend_has_exactly_50_unique_modules(self):
         self.assertEqual(len(self.api_names), 50)
