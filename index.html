@@ -908,15 +908,25 @@ function businessIcon(name){
  return "🤖";
 }
 
+const businessPhotoSources=[
+"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=85"
+];
+
 function buildBusinesses(){
  businesses.forEach((b,i)=>{
    const card=document.createElement("div");
    card.className="businessCard";
    const photoQuery=encodeURIComponent(b[0].replace(/\\bAI\\b/g,"").replace(/[^a-zA-Z0-9 ]/g," ").trim()+", business industry");
    const icon=businessIcon(b[0]);
+   const photoUrl=businessPhotoSources[i] || `https://loremflickr.com/720/420/${photoQuery}?lock=${i+1}`;
    card.innerHTML=
    `<div class="businessImageWrap">
-      <img class="businessImage" src="https://loremflickr.com/720/420/${photoQuery}" alt="${b[0]} business" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img class="businessImage" src="${photoUrl}" alt="${b[0]} business" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
       <div class="businessImageFallback" aria-hidden="true">${icon}</div>
     </div>
     <div class="num">BUSINESS ${String(i+1).padStart(2,"0")}</div>
