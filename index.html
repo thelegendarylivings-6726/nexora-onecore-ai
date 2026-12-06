@@ -479,6 +479,14 @@ nav{
   grid-template-columns:repeat(4,1fr);
   gap:15px;
 }
+
+.step{overflow:hidden;padding:0 0 24px}
+.stepPhoto{height:145px;margin:0 0 19px;overflow:hidden;border-radius:19px 19px 0 0;background:linear-gradient(120deg,#082744,#061323)}
+.stepPhoto img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s ease,filter .5s ease;filter:saturate(.82) brightness(.82)}
+.step:hover .stepPhoto img{transform:scale(1.045);filter:saturate(1.08) brightness(.98)}
+.stepNum,.step h3,.step p{margin-left:25px;margin-right:25px}
+.stepNum{margin-top:0}
+
 .step{
   min-height:190px;
   padding:25px;
@@ -733,16 +741,16 @@ footer{
   <p>Built as Nexora capabilities for real business workflows — not copies of third-party products, interfaces, models or branding. Each capability can be combined with the 50 specialized business units.</p>
 </div>
 <div class="process">
-  <div class="step"><div class="stepNum">01</div><h3>Generative & LLM AI</h3><p>Reason over approved business context and generate drafts, summaries, responses and structured outputs.</p></div>
-  <div class="step"><div class="stepNum">02</div><h3>Multi-Agent Orchestration</h3><p>Coordinate specialized agents across research, sales, support and operations with clear handoffs.</p></div>
-  <div class="step"><div class="stepNum">03</div><h3>Enterprise AI Agents</h3><p>Design role-based agents around company workflows, permissions, verification and human approval.</p></div>
-  <div class="step"><div class="stepNum">04</div><h3>Voice AI</h3><p>Voice-intake and conversational workflow layer for approved customer-service and internal use cases.</p></div>
-  <div class="step"><div class="stepNum">05</div><h3>Document AI</h3><p>Extract, classify, summarize and route approved documents into business workflows.</p></div>
-  <div class="step"><div class="stepNum">06</div><h3>Multimodal AI</h3><p>Combine text, image and supported media inputs for richer workflow understanding.</p></div>
-  <div class="step"><div class="stepNum">07</div><h3>Knowledge & RAG</h3><p>Ground assistants in approved company knowledge so answers can use relevant internal context.</p></div>
-  <div class="step"><div class="stepNum">08</div><h3>AI Assistant</h3><p>One conversational control surface for business questions, tasks and workflow requests.</p></div>
-  <div class="step"><div class="stepNum">09</div><h3>Industrial / Physical AI</h3><p>Support authorized operational monitoring and decision workflows around machines, facilities and field operations.</p></div>
-  <div class="step"><div class="stepNum">10</div><h3>Automation Engine</h3><p>Trigger approved actions, route tasks, follow up, verify outcomes and escalate exceptions.</p></div>
+  <div class="step"><div class="stepPhoto"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=85" alt="Generative & LLM AI" loading="lazy"></div><div class="stepNum">01</div><h3>Generative & LLM AI</h3><p>Reason over approved business context and generate drafts, summaries, responses and structured outputs.</p></div>
+  <div class="step"><div class="stepPhoto"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85" alt="Multi-Agent Orchestration" loading="lazy"></div><div class="stepNum">02</div><h3>Multi-Agent Orchestration</h3><p>Coordinate specialized agents across research, sales, support and operations with clear handoffs.</p></div>
+  <div class="step"><div class="stepPhoto"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=85" alt="Enterprise AI Agents" loading="lazy"></div><div class="stepNum">03</div><h3>Enterprise AI Agents</h3><p>Design role-based agents around company workflows, permissions, verification and human approval.</p></div>
+  <div class="step"><div class="stepPhoto"><img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1000&q=85" alt="Voice AI" loading="lazy"></div><div class="stepNum">04</div><h3>Voice AI</h3><p>Voice-intake and conversational workflow layer for approved customer-service and internal use cases.</p></div>
+  <div class="step"><div class="stepPhoto"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85" alt="Document AI" loading="lazy"></div><div class="stepNum">05</div><h3>Document AI</h3><p>Extract, classify, summarize and route approved documents into business workflows.</p></div>
+  <div class="step"><div class="stepPhoto"><img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1000&q=85" alt="Multimodal AI" loading="lazy"></div><div class="stepNum">06</div><h3>Multimodal AI</h3><p>Combine text, image and supported media inputs for richer workflow understanding.</p></div>
+  <div class="step"><div class="stepPhoto"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85" alt="Knowledge & RAG" loading="lazy"></div><div class="stepNum">07</div><h3>Knowledge & RAG</h3><p>Ground assistants in approved company knowledge so answers can use relevant internal context.</p></div>
+  <div class="step"><div class="stepPhoto"><img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1000&q=85" alt="AI Assistant" loading="lazy"></div><div class="stepNum">08</div><h3>AI Assistant</h3><p>One conversational control surface for business questions, tasks and workflow requests.</p></div>
+  <div class="step"><div class="stepPhoto"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85" alt="Industrial / Physical AI" loading="lazy"></div><div class="stepNum">09</div><h3>Industrial / Physical AI</h3><p>Support authorized operational monitoring and decision workflows around machines, facilities and field operations.</p></div>
+  <div class="step"><div class="stepPhoto"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" alt="Automation Engine" loading="lazy"></div><div class="stepNum">10</div><h3>Automation Engine</h3><p>Trigger approved actions, route tasks, follow up, verify outcomes and escalate exceptions.</p></div>
 </div>
 <div class="detail">
   <div><small style="color:#57e1ff;letter-spacing:3px">ONECORE ORCHESTRATION</small><h3>One request → the right AI capability</h3><p>The OneCore layer is designed to route a business request to the appropriate specialized capability and business module while keeping sensitive actions behind approval controls.</p></div>
