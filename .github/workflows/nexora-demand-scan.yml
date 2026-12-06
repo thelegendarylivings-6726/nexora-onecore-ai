@@ -1,0 +1,39 @@
+name: Nexora Global Demand Scan and Launch Workplans
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 2 * * *" # 08:00 Asia/Kolkata
+
+permissions:
+  contents: read
+
+jobs:
+  scan-and-plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test launch planner
+        run: python -m unittest discover -s tests -v
+      - name: Validate service capability registry
+        run: python -m json.tool config/service_capabilities.json > /dev/null
+      - name: Run public demand scanner
+        run: python tools/demand_scanner.py
+      - name: Create evidence-linked launch workplans
+        shell: bash
+        run: |
+          latest_report="$(ls -1t reports/demand-scan-*.json | head -n 1)"
+          python tools/business_launch_planner.py "$latest_report" --limit 5
+      - name: Upload daily research and workplans
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexora-demand-and-launch-workplans
+          path: reports/
+          if-no-files-found: error
+          retention-days: 30

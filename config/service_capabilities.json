@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-06",
+  "capabilities": [
+    {
+      "service": "public_market_research",
+      "status": "available",
+      "delivery": "Use public RSS and publicly accessible business sources; cite evidence.",
+      "cost_policy": "free_first"
+    },
+    {
+      "service": "business_strategy_and_offer_drafting",
+      "status": "available",
+      "delivery": "Generate evidence-labelled hypotheses, scoped offers, and launch checklists.",
+      "cost_policy": "free_first"
+    },
+    {
+      "service": "basic_python_automation",
+      "status": "available",
+      "delivery": "Build and test standard-library Python workflows in repository.",
+      "cost_policy": "free_first"
+    },
+    {
+      "service": "custom_web_app_or_integrations",
+      "status": "buildable_after_scope_review",
+      "delivery": "Create code and demo; production requires environment credentials, deployment review, and tests.",
+      "cost_policy": "approval_required"
+    },
+    {
+      "service": "regulated_or_licensed_professional_services",
+      "status": "partner_required",
+      "delivery": "Do not represent Nexora as licensed provider; find qualified provider and require owner approval.",
+      "cost_policy": "approval_required"
+    },
+    {
+      "service": "payments_ads_outreach_and_paid_providers",
+      "status": "approval_required",
+      "delivery": "Prepare drafts only until owner explicitly approves the specific action.",
+      "cost_policy": "approval_required"
+    }
+  ]
+}
