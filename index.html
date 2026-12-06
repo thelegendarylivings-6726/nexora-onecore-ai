@@ -572,6 +572,15 @@ footer{
 .core{border:1px solid rgba(104,230,255,.75);color:inherit;font:inherit;cursor:pointer;padding:0;appearance:none;transition:filter .25s,box-shadow .25s}
 .core:hover,.core:focus-visible{filter:brightness(1.2);box-shadow:0 0 34px rgba(58,180,255,.85),0 0 110px rgba(40,112,220,.5);outline:2px solid rgba(130,220,255,.8);outline-offset:9px}
 .coreLabel{white-space:nowrap}
+.coreWordmark{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;pointer-events:none}
+.coreWord{display:flex;align-items:center;justify-content:center;gap:1px;white-space:nowrap}
+.coreWord span{display:inline-block;font-size:clamp(17px,2.1vw,25px);font-weight:950;font-style:italic;letter-spacing:1px;color:#f4fdff;text-shadow:0 0 8px #42dcff,0 0 22px #009dff;opacity:0;transform:translateY(-38px) rotate(-35deg) scale(.25);animation:letterAssemble .72s cubic-bezier(.18,.8,.22,1.25) forwards}
+.coreWordSecond span{font-size:clamp(14px,1.8vw,21px);color:#9ceeff}
+.coreWord span:nth-child(1){animation-delay:.25s}.coreWord span:nth-child(2){animation-delay:.42s}.coreWord span:nth-child(3){animation-delay:.59s}.coreWord span:nth-child(4){animation-delay:.76s}.coreWord span:nth-child(5){animation-delay:.93s}.coreWord span:nth-child(6){animation-delay:1.10s}
+.coreWordSecond span:nth-child(1){animation-delay:1.27s}.coreWordSecond span:nth-child(2){animation-delay:1.44s}.coreWordSecond span:nth-child(3){animation-delay:1.61s}.coreWordSecond span:nth-child(4){animation-delay:1.78s}.coreWordSecond span:nth-child(5){animation-delay:1.95s}.coreWordSecond span:nth-child(6){animation-delay:2.12s}.coreWordSecond span:nth-child(7){animation-delay:2.29s}
+@keyframes letterAssemble{65%{opacity:1;transform:translateY(4px) rotate(5deg) scale(1.16)}100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.coreWord span{opacity:1;transform:none;animation:none}}
+
 /* AI COMMAND CENTER — visual refresh */
 .core{
   width:270px;height:270px;top:59%;
@@ -928,10 +937,13 @@ body.workspace-mode .workspace-exit{display:block}
 
   <button class="core" type="button" onclick="launchOneCoreFromHub()" aria-label="Open OneCore task router">
     <span class="coreOrbit orbitOne"></span><span class="coreOrbit orbitTwo"></span>
-    <span class="coreN">N</span>
-    <span class="coreTag"><span class="corePulse"></span> ONECORE AI</span>
-    <span class="coreLabel">TAP TO ASSIGN A TASK</span>
-    <span class="coreFoot"><span>OPEN TASK ROUTER</span><i></i><span>HUMAN APPROVAL</span></span>
+    <span class="coreWordmark" aria-label="Nexora OneCore">
+      <span class="coreWord"><span>N</span><span>E</span><span>X</span><span>O</span><span>R</span><span>A</span></span>
+      <span class="coreWord coreWordSecond"><span>O</span><span>N</span><span>E</span><span>C</span><span>O</span><span>R</span><span>E</span></span>
+    </span>
+    <span class="coreTag"><span class="corePulse"></span> INTELLIGENT SYSTEM</span>
+    <span class="coreLabel">LET THE SYSTEM ASSEMBLE</span>
+    <span class="coreFoot"><span>NEXORA • ONECORE AI</span><i></i><span>READY TO WORK</span></span>
   </button>
 
   <div class="beam b1"></div>
