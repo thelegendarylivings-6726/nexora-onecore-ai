@@ -738,6 +738,33 @@ nav a,nav button{color:#314b3c!important}
 input,textarea,select{background:#f8f0df!important;color:#293f33!important;border:1px solid #b5c7ad!important}
 footer{color:#647568!important}
 
+
+/* AUTHENTICATED WORKSPACE THEME: obsidian, crimson and maroon */
+body.workspace-mode{background:#10080d!important;color:#f8edf0!important}
+body.workspace-mode:before{background:radial-gradient(ellipse at 14% 10%,rgba(151,24,55,.32),transparent 36%),radial-gradient(ellipse at 88% 22%,rgba(102,12,39,.34),transparent 38%),radial-gradient(ellipse at 52% 90%,rgba(197,43,60,.13),transparent 42%),linear-gradient(135deg,#10080d 0%,#210b14 52%,#0b080c 100%)!important}
+body.workspace-mode nav{background:rgba(18,7,13,.94)!important;border-bottom:1px solid rgba(204,65,86,.3)!important}
+body.workspace-mode nav a,body.workspace-mode nav button{color:#f3dfe4!important}
+body.workspace-mode .brand span,body.workspace-mode .eyebrow,body.workspace-mode .sectionTitle small{color:#f07889!important}
+body.workspace-mode .navBtn,body.workspace-mode .primary{background:linear-gradient(115deg,#8e1837,#c52d46 55%,#651329)!important;color:#fff!important;box-shadow:0 10px 28px rgba(168,27,57,.28)!important}
+body.workspace-mode .secondary,body.workspace-mode .slideBtn{background:linear-gradient(120deg,#32111d,#1c0b12)!important;border:1px solid rgba(221,91,111,.38)!important;color:#f4dce2!important}
+body.workspace-mode .command{background:radial-gradient(circle at 50% 42%,rgba(181,35,65,.32),transparent 25%),radial-gradient(circle at 72% 70%,rgba(101,15,43,.25),transparent 38%),linear-gradient(135deg,#2a0d18,#10080d 62%,#1e0a12)!important;border:1px solid rgba(220,77,101,.32)!important;box-shadow:0 30px 85px rgba(0,0,0,.5),inset 0 0 65px rgba(177,32,62,.08)!important}
+body.workspace-mode .core{filter:saturate(1.25)!important;box-shadow:0 0 30px rgba(210,47,78,.45),0 0 85px rgba(125,13,47,.36),inset -18px -18px 45px rgba(60,6,25,.4)!important}
+body.workspace-mode .livePanel,body.workspace-mode .workerPanel{background:rgba(37,12,22,.94)!important;border:1px solid rgba(205,72,95,.35)!important;box-shadow:0 16px 38px rgba(0,0,0,.32)!important;color:#f5e4e8!important}
+body.workspace-mode .livePanel h4,body.workspace-mode .workerPanel{color:#f07889!important}
+body.workspace-mode .online,body.workspace-mode .status{color:#e7a0aa!important}
+body.workspace-mode .sectionTitle h2,body.workspace-mode .businessCard h3,body.workspace-mode .step h3{color:#fff0f2!important}
+body.workspace-mode .sectionTitle p,body.workspace-mode .businessCard p,body.workspace-mode .step p{color:#c5aeb5!important}
+body.workspace-mode .businessCard,body.workspace-mode .step,body.workspace-mode .capabilityCard{background:linear-gradient(145deg,rgba(48,17,29,.98),rgba(23,9,15,.98))!important;border:1px solid rgba(204,75,98,.28)!important;box-shadow:0 14px 34px rgba(0,0,0,.28)!important;color:#f8edf0!important}
+body.workspace-mode .businessCard:nth-child(6n+1),body.workspace-mode .businessCard:nth-child(6n+2),body.workspace-mode .businessCard:nth-child(6n+3),body.workspace-mode .businessCard:nth-child(6n+4),body.workspace-mode .businessCard:nth-child(6n+5),body.workspace-mode .businessCard:nth-child(6n){border-top:4px solid #b72c4c!important}
+body.workspace-mode .businessCard:hover,body.workspace-mode .businessCard.active{border-color:#e05b73!important;box-shadow:0 22px 48px rgba(139,19,49,.25)!important}
+body.workspace-mode .businessCard .num,body.workspace-mode .stepNum{color:#ed788a!important}
+body.workspace-mode .step:nth-child(4n+1),body.workspace-mode .step:nth-child(4n+2),body.workspace-mode .step:nth-child(4n+3),body.workspace-mode .step:nth-child(4n){background:linear-gradient(145deg,#35111e,#1b0b12)!important}
+body.workspace-mode .cta{background:linear-gradient(120deg,#2b0d18,#160a10 55%,#3a101e)!important;border-top:1px solid rgba(204,75,98,.25)!important;color:#f8edf0!important}
+body.workspace-mode input,body.workspace-mode textarea,body.workspace-mode select{background:#210d15!important;color:#fff0f2!important;border:1px solid rgba(204,75,98,.4)!important}
+body.workspace-mode footer{color:#c5aeb5!important}
+.workspace-exit{position:fixed;right:18px;bottom:18px;z-index:250;padding:12px 16px;border:1px solid rgba(236,113,132,.55);border-radius:999px;background:#35111e;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);display:none;cursor:pointer;font-weight:700}
+body.workspace-mode .workspace-exit{display:block}
+
 </style>
 </head>
 
@@ -757,7 +784,7 @@ footer{color:#647568!important}
 </nav>
 
 
-<div class="authOverlay" id="authOverlay" onclick="if(event.target===this)closeAuth()"><div class="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button class="authClose" onclick="closeAuth()" aria-label="Close">×</button><div class="eyebrow">NEXORA ONECORE ACCOUNT</div><h2 id="authTitle">Welcome back</h2><p id="authDescription">Log in to your OneCore workspace.</p><div class="authTabs"><button class="secondary" type="button" onclick="openAuth('login')">Log in</button><button class="secondary" type="button" onclick="openAuth('signup')">Sign up</button></div><form onsubmit="submitAuth(event)"><input class="authField" id="authName" placeholder="Your name" autocomplete="name" style="display:none"><input class="authField" id="authEmail" type="email" placeholder="Business email" autocomplete="email" required><input class="authField" id="authPassword" type="password" placeholder="Password" autocomplete="current-password" minlength="8" required><button class="primary" id="authSubmit" type="submit" style="width:100%">LOG IN</button></form><div class="authMessage" id="authMessage">Secure account service is not connected yet. No password is sent or stored by this preview.</div></div></div>
+<div class="authOverlay" id="authOverlay" onclick="if(event.target===this)closeAuth()"><div class="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button class="authClose" onclick="closeAuth()" aria-label="Close">×</button><div class="eyebrow">NEXORA ONECORE ACCOUNT</div><h2 id="authTitle">Welcome back</h2><p id="authDescription">Log in to your OneCore workspace.</p><div class="authTabs"><button class="secondary" type="button" onclick="openAuth('login')">Log in</button><button class="secondary" type="button" onclick="openAuth('signup')">Sign up</button></div><form onsubmit="submitAuth(event)"><input class="authField" id="authName" placeholder="Your name" autocomplete="name" style="display:none"><input class="authField" id="authEmail" type="email" placeholder="Business email" autocomplete="email" required><input class="authField" id="authPassword" type="password" placeholder="Password" autocomplete="current-password" minlength="8" required><button class="primary" id="authSubmit" type="submit" style="width:100%">LOG IN</button></form><button class="secondary" type="button" onclick="previewWorkspaceTheme()" style="width:100%;margin-top:10px">Preview logged-in workspace theme</button><div class="authMessage" id="authMessage">Secure account service is not connected yet. No password is sent or stored by this preview.</div></div></div>
 
 <section class="hero" id="home">
 <div class="stars"></div>
@@ -1283,6 +1310,14 @@ buildBusinesses();
  },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
  targets.forEach(el=>observer.observe(el));
 })();
+
+
+function previewWorkspaceTheme(){
+ document.body.classList.add("workspace-mode");
+ closeAuth();
+ let notice=document.getElementById("workspacePreviewNotice");
+ if(!notice){notice=document.createElement("button");notice.id="workspacePreviewNotice";notice.className="workspace-exit";notice.type="button";notice.textContent="Exit workspace preview";notice.onclick=()=>document.body.classList.remove("workspace-mode");document.body.appendChild(notice);}
+}
 
 </script>
 
