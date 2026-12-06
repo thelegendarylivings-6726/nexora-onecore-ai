@@ -569,6 +569,9 @@ footer{
 
 .authNav{display:flex;gap:8px;align-items:center}body.workspace-mode .authNav{display:none!important}.authBtn{padding:10px 15px;font-size:12px}.authOverlay{position:fixed;inset:0;z-index:300;display:none;place-items:center;padding:18px;background:rgba(0,5,14,.82);backdrop-filter:blur(12px)}.authOverlay.open{display:grid}.authModal{width:min(440px,100%);padding:28px;border-radius:22px;background:linear-gradient(145deg,#0b2341,#030b18);border:1px solid rgba(82,219,255,.35);box-shadow:0 25px 90px #000}.authModal h2{font-size:27px;margin-bottom:8px}.authModal p{color:#91abc4;font-size:13px;line-height:1.6;margin-bottom:18px}.authTabs{display:flex;gap:8px;margin-bottom:18px}.authTabs button{flex:1}.authField{display:block;width:100%;margin:10px 0;padding:13px;border-radius:9px;border:1px solid rgba(82,219,255,.25);background:#031326;color:#fff}.authMessage{min-height:34px;margin-top:14px;color:#ffd27a;font-size:12px;line-height:1.5}.authClose{float:right;border:0;background:transparent;color:#9db6ce;font-size:24px;cursor:pointer}@media(max-width:900px){.authNav{gap:5px}.authBtn{padding:9px 10px;font-size:10px}}
 
+.core{border:1px solid rgba(104,230,255,.75);color:inherit;font:inherit;cursor:pointer;padding:0;appearance:none;transition:filter .25s,box-shadow .25s}
+.core:hover,.core:focus-visible{filter:brightness(1.2);box-shadow:0 0 34px rgba(58,180,255,.85),0 0 110px rgba(40,112,220,.5);outline:2px solid rgba(130,220,255,.8);outline-offset:9px}
+.coreLabel{white-space:nowrap}
 /* AI COMMAND CENTER — visual refresh */
 .core{
   width:270px;height:270px;top:59%;
@@ -923,13 +926,13 @@ body.workspace-mode .workspace-exit{display:block}
     <div class="liveItem"><span>Human Approval</span><span class="online">ENABLED</span></div>
   </div>
 
-  <div class="core">
-    <div class="coreOrbit orbitOne"></div><div class="coreOrbit orbitTwo"></div>
-    <div class="coreN">N</div>
-    <div class="coreTag"><span class="corePulse"></span> ONECORE AI</div>
-    <div class="coreLabel">AI COMMAND CENTER</div>
-    <div class="coreFoot"><span>INTELLIGENCE</span><i></i><span>ORCHESTRATION</span></div>
-  </div>
+  <button class="core" type="button" onclick="launchOneCoreFromHub()" aria-label="Open OneCore task router">
+    <span class="coreOrbit orbitOne"></span><span class="coreOrbit orbitTwo"></span>
+    <span class="coreN">N</span>
+    <span class="coreTag"><span class="corePulse"></span> ONECORE AI</span>
+    <span class="coreLabel">TAP TO ASSIGN A TASK</span>
+    <span class="coreFoot"><span>OPEN TASK ROUTER</span><i></i><span>HUMAN APPROVAL</span></span>
+  </button>
 
   <div class="beam b1"></div>
   <div class="beam b2"></div>
@@ -1523,6 +1526,14 @@ function deleteBusinessTask(index){
  window.addEventListener('scroll',update,{passive:true});
  update();
 })();
+
+function launchOneCoreFromHub(){
+ const router=document.getElementById("ai-console");
+ const task=document.getElementById("onecoreTask");
+ if(!router||!task)return;
+ router.scrollIntoView({behavior:"smooth",block:"start"});
+ window.setTimeout(()=>task.focus({preventScroll:true}),650);
+}
 
 buildBusinesses();
 
