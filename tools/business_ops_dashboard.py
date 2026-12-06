@@ -3,7 +3,10 @@
 from __future__ import annotations
 import argparse, html, json
 from pathlib import Path
-from revenue_ledger import summary as ledger_summary
+try:
+    from .revenue_ledger import summary as ledger_summary
+except ImportError:
+    from revenue_ledger import summary as ledger_summary
 
 def build(scan_path: str, plans_path: str, ledger_path: str, output: str) -> None:
     scan=json.loads(Path(scan_path).read_text(encoding="utf-8"))
