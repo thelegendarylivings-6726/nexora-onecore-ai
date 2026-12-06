@@ -560,6 +560,33 @@ footer{
 
 
 .authNav{display:flex;gap:8px;align-items:center}.authBtn{padding:10px 15px;font-size:12px}.authOverlay{position:fixed;inset:0;z-index:300;display:none;place-items:center;padding:18px;background:rgba(0,5,14,.82);backdrop-filter:blur(12px)}.authOverlay.open{display:grid}.authModal{width:min(440px,100%);padding:28px;border-radius:22px;background:linear-gradient(145deg,#0b2341,#030b18);border:1px solid rgba(82,219,255,.35);box-shadow:0 25px 90px #000}.authModal h2{font-size:27px;margin-bottom:8px}.authModal p{color:#91abc4;font-size:13px;line-height:1.6;margin-bottom:18px}.authTabs{display:flex;gap:8px;margin-bottom:18px}.authTabs button{flex:1}.authField{display:block;width:100%;margin:10px 0;padding:13px;border-radius:9px;border:1px solid rgba(82,219,255,.25);background:#031326;color:#fff}.authMessage{min-height:34px;margin-top:14px;color:#ffd27a;font-size:12px;line-height:1.5}.authClose{float:right;border:0;background:transparent;color:#9db6ce;font-size:24px;cursor:pointer}@media(max-width:900px){.authNav{gap:5px}.authBtn{padding:9px 10px;font-size:10px}}
+
+/* AI COMMAND CENTER — visual refresh */
+.core{
+  width:270px;height:270px;top:59%;
+  background:
+    radial-gradient(circle at 50% 43%,rgba(91,232,255,.95) 0 2%,rgba(0,177,255,.65) 8%,rgba(0,83,178,.35) 24%,rgba(2,19,47,.96) 62%),
+    linear-gradient(145deg,#0b3b69,#020b1b);
+  border:1px solid rgba(104,230,255,.75);
+  box-shadow:0 0 24px rgba(0,190,255,.65),0 0 85px rgba(0,126,255,.38),inset 0 0 42px rgba(53,211,255,.22);
+  display:flex;align-items:center;justify-content:center;
+}
+.coreN{
+  inset:36px;font-size:76px;
+  border-radius:50%;border:1px solid rgba(139,239,255,.32);
+  background:radial-gradient(circle,rgba(10,91,159,.25),rgba(1,9,24,.15));
+}
+.coreOrbit{position:absolute;inset:-20px;border:1px solid rgba(68,222,255,.5);border-radius:50%;transform:rotateX(68deg) rotateZ(-18deg);pointer-events:none}
+.orbitOne{animation:ring 11s linear infinite}
+.orbitTwo{inset:-43px;border-color:rgba(55,139,255,.38);transform:rotateX(68deg) rotateZ(30deg);animation:ring 16s linear infinite reverse}
+.coreTag{position:absolute;top:27px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:2px;color:#a8efff;white-space:nowrap}
+.corePulse{display:inline-block;width:6px;height:6px;border-radius:50%;background:#63ffbd;box-shadow:0 0 10px #63ffbd;margin-right:7px}
+.coreLabel{position:absolute;bottom:48px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:2px;color:#d8f8ff;font-weight:800}
+.coreFoot{position:absolute;bottom:25px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:7px;font-size:6px;letter-spacing:1px;color:#71bddd}
+.coreFoot i{width:4px;height:4px;border-radius:50%;background:#62ffd0;box-shadow:0 0 8px #62ffd0}
+@media(max-width:900px){.core{width:190px;height:190px;top:57%}.coreN{font-size:56px;inset:25px}.coreLabel{bottom:34px;font-size:8px}.coreTag{top:18px;font-size:7px}.coreFoot{bottom:17px;font-size:5px}}
+@media(max-width:600px){.core{top:55%;width:175px;height:175px}.coreN{font-size:52px}}
+
 </style>
 </head>
 
@@ -616,7 +643,13 @@ footer{
     <div class="liveItem"><span>Human Approval</span><span class="online">ENABLED</span></div>
   </div>
 
-  <div class="core"><div class="coreN">N</div></div>
+  <div class="core">
+    <div class="coreOrbit orbitOne"></div><div class="coreOrbit orbitTwo"></div>
+    <div class="coreN">N</div>
+    <div class="coreTag"><span class="corePulse"></span> ONECORE AI</div>
+    <div class="coreLabel">AI COMMAND CENTER</div>
+    <div class="coreFoot"><span>INTELLIGENCE</span><i></i><span>ORCHESTRATION</span></div>
+  </div>
 
   <div class="beam b1"></div>
   <div class="beam b2"></div>
