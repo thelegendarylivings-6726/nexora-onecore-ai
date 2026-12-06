@@ -558,6 +558,8 @@ footer{
 }
 
 
+
+.authNav{display:flex;gap:8px;align-items:center}.authBtn{padding:10px 15px;font-size:12px}.authOverlay{position:fixed;inset:0;z-index:300;display:none;place-items:center;padding:18px;background:rgba(0,5,14,.82);backdrop-filter:blur(12px)}.authOverlay.open{display:grid}.authModal{width:min(440px,100%);padding:28px;border-radius:22px;background:linear-gradient(145deg,#0b2341,#030b18);border:1px solid rgba(82,219,255,.35);box-shadow:0 25px 90px #000}.authModal h2{font-size:27px;margin-bottom:8px}.authModal p{color:#91abc4;font-size:13px;line-height:1.6;margin-bottom:18px}.authTabs{display:flex;gap:8px;margin-bottom:18px}.authTabs button{flex:1}.authField{display:block;width:100%;margin:10px 0;padding:13px;border-radius:9px;border:1px solid rgba(82,219,255,.25);background:#031326;color:#fff}.authMessage{min-height:34px;margin-top:14px;color:#ffd27a;font-size:12px;line-height:1.5}.authClose{float:right;border:0;background:transparent;color:#9db6ce;font-size:24px;cursor:pointer}@media(max-width:900px){.authNav{gap:5px}.authBtn{padding:9px 10px;font-size:10px}}
 </style>
 </head>
 
@@ -573,8 +575,11 @@ footer{
     <a href="#how">How It Works</a>
     <a href="#demo">Demo</a>
   </div>
-  <button class="navBtn" onclick="goDemo()">Request AI Demo</button>
+  <div class="authNav"><button class="secondary authBtn" onclick="openAuth('login')">Log in</button><button class="navBtn authBtn" onclick="openAuth('signup')">Sign up</button></div><button class="navBtn" onclick="goDemo()">Request AI Demo</button>
 </nav>
+
+
+<div class="authOverlay" id="authOverlay" onclick="if(event.target===this)closeAuth()"><div class="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button class="authClose" onclick="closeAuth()" aria-label="Close">×</button><div class="eyebrow">NEXORA ONECORE ACCOUNT</div><h2 id="authTitle">Welcome back</h2><p id="authDescription">Log in to your OneCore workspace.</p><div class="authTabs"><button class="secondary" type="button" onclick="openAuth('login')">Log in</button><button class="secondary" type="button" onclick="openAuth('signup')">Sign up</button></div><form onsubmit="submitAuth(event)"><input class="authField" id="authName" placeholder="Your name" autocomplete="name" style="display:none"><input class="authField" id="authEmail" type="email" placeholder="Business email" autocomplete="email" required><input class="authField" id="authPassword" type="password" placeholder="Password" autocomplete="current-password" minlength="8" required><button class="primary" id="authSubmit" type="submit" style="width:100%">LOG IN</button></form><div class="authMessage" id="authMessage">Secure account service is not connected yet. No password is sent or stored by this preview.</div></div></div>
 
 <section class="hero" id="home">
 <div class="stars"></div>
@@ -1012,6 +1017,12 @@ async function routeOneCoreTask(){
   out.innerHTML="<b style='color:#68eaff'>Capability:</b> "+capability+"<br><b style='color:#68eaff'>Business module:</b> "+module+"<br><b style='color:#68eaff'>Control:</b> "+(sensitive?"Human approval required before external action":"Standard verification path")+"<hr style='border-color:rgba(82,219,255,.15);margin:12px 0'><b style='color:#68ffb0'>ONECORE RESPONSE</b><div style='white-space:pre-wrap;margin-top:8px'>"+safe+"</div>";
  }catch(err){out.innerHTML="<b style='color:#ffcf68'>AI backend:</b> "+String(err.message||err);}
 }
+
+
+let authMode="login";
+function openAuth(mode){authMode=mode;document.getElementById("authOverlay").classList.add("open");document.getElementById("authTitle").textContent=mode==="signup"?"Create your OneCore account":"Welcome back";document.getElementById("authDescription").textContent=mode==="signup"?"Create an account for your business workspace.":"Log in to your OneCore workspace.";document.getElementById("authName").style.display=mode==="signup"?"block":"none";document.getElementById("authName").required=mode==="signup";document.getElementById("authPassword").autocomplete=mode==="signup"?"new-password":"current-password";document.getElementById("authSubmit").textContent=mode==="signup"?"CREATE ACCOUNT":"LOG IN";document.getElementById("authMessage").textContent="Secure account service is not connected yet. This preview does not collect or store passwords.";}
+function closeAuth(){document.getElementById("authOverlay").classList.remove("open");}
+function submitAuth(event){event.preventDefault();document.getElementById("authMessage").textContent="Account sign-in is not activated yet. Your details have not been sent or saved. Secure authentication must be connected before accounts can be created.";}
 
 buildBusinesses();
 </script>
