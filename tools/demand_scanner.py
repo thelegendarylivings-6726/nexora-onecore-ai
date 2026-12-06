@@ -170,7 +170,7 @@ def main():
         ]
     if errors:
         lines += ["## Fetch errors", f"- {len(errors)} query fetches returned errors.", ""]
-    Path(f"reports/demand-scan-{today}.md").write_text("\\n".join(lines), encoding="utf-8")
+    Path(f"reports/demand-scan-{today}.md").write_text("\n".join(lines), encoding="utf-8")
     print(f"Saved {len(top)} relevant signals from {len(jobs)} queries; target 100; filtered {rejected_count} unrelated headlines.")
 
 
