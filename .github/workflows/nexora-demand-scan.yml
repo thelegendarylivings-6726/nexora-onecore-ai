@@ -13,7 +13,7 @@ permissions:
 jobs:
   scan-and-plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -31,7 +31,7 @@ jobs:
         shell: bash
         run: |
           latest_report="$(ls -1t reports/demand-scan-*.json | head -n 1)"
-          python tools/business_launch_planner.py "$latest_report" --limit 5
+          python tools/business_launch_planner.py "$latest_report" --limit 10
           latest_plans="$(ls -1t reports/business-launch-workplans-*.json | head -n 1)"
           python tools/business_ops_dashboard.py --scan "$latest_report" --plans "$latest_plans" --output reports/dashboard.html
       - name: Upload daily research and workplans
