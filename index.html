@@ -773,6 +773,28 @@ body.workspace-mode .workspace-exit{display:block}
 .socialDivider{display:flex;align-items:center;gap:10px;color:#91a0b2;font-size:10px;letter-spacing:1.5px;margin:5px 0}
 .socialDivider:before,.socialDivider:after{content:"";height:1px;background:rgba(130,145,165,.25);flex:1}
 
+
+/* BUSINESS WORKSPACE DASHBOARD */
+.bizDashOverlay{display:none;position:fixed;inset:0;z-index:9999;background:rgba(2,8,20,.94);backdrop-filter:blur(16px);overflow:auto;padding:22px}
+.bizDashOverlay.open{display:block}
+.bizDash{max-width:1180px;margin:18px auto;background:#07162a;border:1px solid rgba(82,219,255,.28);border-radius:22px;overflow:hidden;color:#eaf5ff;box-shadow:0 25px 90px #0009}
+.bizDashHead{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:22px 26px;background:linear-gradient(120deg,#0b2c4b,#071326);border-bottom:1px solid #1b4562}
+.bizDashHead h2{margin:4px 0;font-size:25px}.bizDashHead p{color:#9ab2c9;font-size:12px;margin:0}
+.bizDashClose{background:#102b46;color:#dff;border:1px solid #32617e;border-radius:10px;padding:10px 14px;cursor:pointer}
+.bizDashTabs{display:flex;gap:8px;flex-wrap:wrap;padding:16px 22px;border-bottom:1px solid #1a3a55}
+.bizDashTabs button{background:#0b2038;color:#a9c5dc;border:1px solid #21445f;padding:10px 14px;border-radius:9px;cursor:pointer}
+.bizDashTabs button.active{background:#123b58;color:#70eaff;border-color:#4bd8fa}
+.bizDashBody{padding:22px 26px;min-height:340px}
+.bizDashGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bizDashMetric{background:linear-gradient(145deg,#102b47,#091a2d);border:1px solid #21445f;border-radius:14px;padding:17px}
+.bizDashMetric small{color:#8eabc3;display:block;font-size:11px}.bizDashMetric strong{font-size:24px;display:block;margin:8px 0;color:#e8f8ff}.bizDashMetric em{font-size:10px;color:#66e6a5;font-style:normal}
+.bizDashPanel{margin-top:16px;padding:18px;border:1px solid #1d405b;background:#091d32;border-radius:14px}
+.bizDashPanel h3{margin:0 0 12px;font-size:16px}.bizDashPanel p,.bizDashPanel li{color:#a9bfd2;font-size:13px;line-height:1.7}
+.bizDashPanel ul{padding-left:20px;margin:6px 0}
+.bizDashTag{display:inline-block;font-size:10px;color:#ffd77a;border:1px solid #745d2d;border-radius:20px;padding:5px 9px;margin:0 0 12px}
+.bizDashTask{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.bizDashTask input{flex:1;min-width:200px;background:#061426;color:#fff;border:1px solid #315572;border-radius:9px;padding:12px}.bizDashTask button{background:#0c9bc4;color:#001522;border:0;border-radius:9px;padding:12px 16px;font-weight:700;cursor:pointer}
+@media(max-width:700px){.bizDashOverlay{padding:7px}.bizDash{margin:5px auto}.bizDashHead{padding:17px}.bizDashBody{padding:16px}.bizDashGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bizDashMetric strong{font-size:20px}}
+
 </style>
 </head>
 
@@ -1061,6 +1083,16 @@ body.workspace-mode .workspace-exit{display:block}
   <div id="demoMessage" style="margin-top:18px;color:#68ffb0;font-size:12px"></div>
 </section>
 
+
+<div class="bizDashOverlay" id="bizDashOverlay" role="dialog" aria-modal="true" aria-label="Business workspace" onclick="if(event.target===this)closeBusinessDashboard()">
+ <div class="bizDash">
+  <div class="bizDashHead"><div><small style="color:#63e4ff;letter-spacing:2px">NEXORA ONECORE • BUSINESS WORKSPACE</small><h2 id="bizDashTitle">Business Dashboard</h2><p id="bizDashDesc"></p></div><button class="bizDashClose" onclick="closeBusinessDashboard()">Close ✕</button></div>
+  <div class="bizDashTabs" id="bizDashTabs">
+   <button class="active" onclick="showBusinessTab('overview',this)">Overview</button><button onclick="showBusinessTab('agents',this)">AI Agents</button><button onclick="showBusinessTab('tasks',this)">Tasks</button><button onclick="showBusinessTab('customers',this)">Leads & Customers</button><button onclick="showBusinessTab('finance',this)">Revenue & Expenses</button><button onclick="showBusinessTab('reports',this)">Reports</button><button onclick="showBusinessTab('settings',this)">Settings</button>
+  </div><div class="bizDashBody" id="bizDashBody"></div>
+ </div>
+</div>
+
 <footer>
   <span>© 2026 Nexora OneCore AI</span>
   <span>Automate Operations • Accelerate Execution • Scale Smarter</span>
@@ -1205,7 +1237,7 @@ function buildBusinesses(){
     <h3>${b[0]}</h3>
     <p>${b[1]}</p>
     <div class="status">● MODULE REGISTERED</div>`;
-   card.onclick=()=>selectBusiness(i,card);
+   card.onclick=()=>{selectBusiness(i,card);openBusinessDashboard(i);};
    grid.appendChild(card);
  });
  selectBusiness(0,grid.children[0]);
@@ -1320,6 +1352,44 @@ async function submitAuth(event){
    document.body.classList.add("workspace-mode");
    closeAuth();
  }catch(error){box.textContent=window.oneCoreAuth.friendlyError(error);}
+}
+
+
+const bizTabLabels={overview:"Overview",agents:"AI Agents",tasks:"Tasks",customers:"Leads & Customers",finance:"Revenue & Expenses",reports:"Reports",settings:"Settings"};
+let activeBusinessIndex=0;
+function openBusinessDashboard(index){
+ activeBusinessIndex=index;
+ const b=businesses[index];
+ document.getElementById("bizDashTitle").textContent=b[0];
+ document.getElementById("bizDashDesc").textContent=b[1];
+ document.getElementById("bizDashOverlay").classList.add("open");
+ document.body.style.overflow="hidden";
+ showBusinessTab("overview",document.querySelector("#bizDashTabs button"));
+}
+function closeBusinessDashboard(){document.getElementById("bizDashOverlay").classList.remove("open");document.body.style.overflow="";}
+function showBusinessTab(tab,button){
+ document.querySelectorAll("#bizDashTabs button").forEach(x=>x.classList.remove("active"));
+ if(button)button.classList.add("active");
+ const name=businesses[activeBusinessIndex][0];
+ const body=document.getElementById("bizDashBody");
+ const demo='<span class="bizDashTag">DEMO PREVIEW • SAMPLE VALUES, NOT LIVE BUSINESS DATA</span>';
+ const panels={
+ overview:demo+'<div class="bizDashGrid"><div class="bizDashMetric"><small>Open Tasks</small><strong>08</strong><em>Sample preview</em></div><div class="bizDashMetric"><small>AI Agents</small><strong>04</strong><em>Concept setup</em></div><div class="bizDashMetric"><small>Leads / Requests</small><strong>24</strong><em>Sample preview</em></div><div class="bizDashMetric"><small>Workflow Health</small><strong>—</strong><em>Connect live data</em></div></div><div class="bizDashPanel"><h3>Business workspace</h3><p>'+name+' workspace is ready for configuration. Connect approved business data and integrations before treating any figures or activity as real.</p><ul><li>Review tasks and assign an AI agent</li><li>Set approval rules for external actions</li><li>Connect CRM, email, payments or operations tools as needed</li></ul></div>',
+ agents:demo+'<div class="bizDashPanel"><h3>AI Agent Team</h3><ul><li>Research Agent — gathers approved business information</li><li>Operations Agent — prepares and tracks workflows</li><li>Customer Agent — drafts customer responses for review</li><li>Reporting Agent — prepares performance summaries</li></ul><p>Agents are currently presented as configurable concepts. Live execution requires connected tools and permissions.</p></div>',
+ tasks:demo+'<div class="bizDashPanel"><h3>Task Queue</h3><ul><li>Review business setup and operating rules — Pending approval</li><li>Connect required data sources — Not connected</li><li>Prepare first workflow — Ready to configure</li></ul><div class="bizDashTask"><input id="bizNewTask" placeholder="Enter a task for this business"><button onclick="addBusinessTask()">Add task</button></div><div id="bizTaskFeedback" style="color:#75e8b0;margin-top:10px;font-size:12px"></div></div>',
+ customers:demo+'<div class="bizDashPanel"><h3>Leads & Customers</h3><p>Customer records will appear here after a CRM or approved customer source is connected.</p><ul><li>Lead capture: Not connected</li><li>Customer database: Not connected</li><li>Follow-up queue: Awaiting setup</li></ul></div>',
+ finance:demo+'<div class="bizDashPanel"><h3>Financial Overview</h3><p>No actual revenue, expenses, payouts or profit are available yet. Connect verified accounting/payment data to calculate these figures.</p><ul><li>Revenue: Not connected</li><li>Expenses: Not connected</li><li>Net profit: Not calculated</li></ul></div>',
+ reports:demo+'<div class="bizDashPanel"><h3>Reports</h3><p>Daily, weekly and monthly reports can be generated after live business data sources are connected.</p><ul><li>Operations report — Awaiting data</li><li>Sales report — Awaiting data</li><li>Financial report — Awaiting data</li></ul></div>',
+ settings:'<div class="bizDashPanel"><h3>Business Settings</h3><p>Configure the business workspace and approval requirements.</p><ul><li>Business unit: '+name+'</li><li>External actions: Human approval required</li><li>Data connections: Not configured</li><li>Workspace status: Demo configuration</li></ul></div>'
+ };
+ body.innerHTML=panels[tab]||panels.overview;
+}
+function addBusinessTask(){
+ const input=document.getElementById("bizNewTask"),feedback=document.getElementById("bizTaskFeedback");
+ const task=(input.value||"").trim();
+ if(!task){feedback.textContent="Please enter a task.";return;}
+ feedback.textContent='Task added to this preview session: "'+task+'". It is not yet saved to a live database.';
+ input.value="";
 }
 
 buildBusinesses();
