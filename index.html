@@ -431,6 +431,17 @@ nav{
   cursor:pointer;
 }
 
+
+.businessCard{padding:12px 12px 22px;min-height:300px;display:flex;flex-direction:column}
+.businessImageWrap{height:145px;width:100%;border-radius:13px;overflow:hidden;position:relative;background:linear-gradient(135deg,#12375b,#061224);border:1px solid rgba(82,219,255,.2)}
+.businessImage{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s;filter:saturate(.88)}
+.businessCard:hover .businessImage{transform:scale(1.07)}
+.businessImageFallback{display:none;position:absolute;inset:0;place-items:center;font-size:58px;background:radial-gradient(circle at 50% 40%,rgba(0,198,255,.24),transparent 60%),linear-gradient(135deg,#12375b,#061224)}
+.businessCard .num{margin-top:15px}
+.businessCard h3{margin-top:10px;font-size:16px}
+.businessCard p{margin-top:7px;min-height:52px}
+.businessCard .status{bottom:12px;left:14px}
+
 /* DETAIL */
 .detail{
   max-width:1250px;
@@ -883,12 +894,27 @@ const detailTitle=document.getElementById("detailTitle");
 const detailText=document.getElementById("detailText");
 const flow=document.getElementById("flow");
 
+function businessIcon(name){
+ const n=name.toLowerCase();
+ const rules=[
+  [/revenue|sales/,"📈"],[/facilit|property management/,"🏢"],[/logistics|freight|delivery/,"🚚"],[/e-commerce/,"🛒"],[/hotel|hospitality/,"🏨"],[/clinic|healthcare|medical/,"🏥"],[/dental/,"🦷"],[/real estate|construction/,"🏗️"],[/manufactur/,"🏭"],[/warehouse|inventory/,"📦"],[/fleet|automotive|towing/,"🚘"],[/food/,"🍽️"],[/home services/,"🧰"],[/emergency/,"🚨"],[/insurance/,"🛡️"],[/accounting/,"🧾"],[/legal/,"⚖️"],[/hr|employee/,"👥"],[/recruit/,"🧑‍💼"],[/customer support|contact center/,"🎧"],[/appointment/,"📅"],[/education|school|training/,"🎓"],[/pharmacy/,"💊"],[/retail|supermarket/,"🏬"],[/procurement|supplier/,"🤝"],[/field service/,"🛠️"],[/energy|solar/,"☀️"],[/telecom/,"📡"],[/it service|cybersecurity/,"💻"],[/compliance/,"✅"],[/document/,"📄"],[/knowledge/,"📚"],[/marketing|social media/,"📣"],[/travel/,"✈️"],[/event/,"🎟️"]
+ ];
+ for(const [re,emoji] of rules){if(re.test(n))return emoji;}
+ return "🤖";
+}
+
 function buildBusinesses(){
  businesses.forEach((b,i)=>{
    const card=document.createElement("div");
    card.className="businessCard";
+   const photoQuery=encodeURIComponent(b[0].replace(/\\bAI\\b/g,"").replace(/[^a-zA-Z0-9 ]/g," ").trim()+", business industry");
+   const icon=businessIcon(b[0]);
    card.innerHTML=
-   `<div class="num">BUSINESS ${String(i+1).padStart(2,"0")}</div>
+   `<div class="businessImageWrap">
+      <img class="businessImage" src="https://loremflickr.com/720/420/${photoQuery}" alt="${b[0]} business" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <div class="businessImageFallback" aria-hidden="true">${icon}</div>
+    </div>
+    <div class="num">BUSINESS ${String(i+1).padStart(2,"0")}</div>
     <h3>${b[0]}</h3>
     <p>${b[1]}</p>
     <div class="status">● MODULE REGISTERED</div>`;
