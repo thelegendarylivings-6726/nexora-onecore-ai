@@ -21,6 +21,8 @@ jobs:
           python-version: "3.12"
       - name: Test launch planner
         run: python -m unittest discover -s tests -v
+      - name: Validate service capability registry
+        run: python -m json.tool config/service_capabilities.json > /dev/null
       - name: Run public demand scanner
         run: python tools/demand_scanner.py
       - name: Create evidence-linked launch workplans
