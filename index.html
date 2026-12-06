@@ -1099,7 +1099,7 @@ body.workspace-mode .workspace-exit{display:block}
  <div class="bizDash">
   <div class="bizDashHead"><div><small style="color:#63e4ff;letter-spacing:2px">NEXORA ONECORE • BUSINESS WORKSPACE</small><h2 id="bizDashTitle">Business Dashboard</h2><p id="bizDashDesc"></p></div><button class="bizDashClose" onclick="closeBusinessDashboard()">Close ✕</button></div>
   <div class="bizDashTabs" id="bizDashTabs">
-   <button class="active" onclick="showBusinessTab('overview',this)">Overview</button><button onclick="showBusinessTab('agents',this)">AI Agents</button><button onclick="showBusinessTab('tasks',this)">Tasks</button><button onclick="showBusinessTab('customers',this)">Leads & Customers</button><button onclick="showBusinessTab('finance',this)">Revenue & Expenses</button><button onclick="showBusinessTab('reports',this)">Reports</button><button onclick="showBusinessTab('settings',this)">Settings</button>
+   <button class="active" onclick="showBusinessTab('demo',this)">Demo Studio</button><button onclick="showBusinessTab('overview',this)">Overview</button><button onclick="showBusinessTab('agents',this)">AI Agents</button><button onclick="showBusinessTab('tasks',this)">Tasks</button><button onclick="showBusinessTab('customers',this)">Leads & Customers</button><button onclick="showBusinessTab('finance',this)">Revenue & Expenses</button><button onclick="showBusinessTab('reports',this)">Reports</button><button onclick="showBusinessTab('settings',this)">Settings</button>
   </div><div class="bizDashBody" id="bizDashBody"></div>
  </div>
 </div>
@@ -1295,8 +1295,9 @@ function goDemo(){
  document.getElementById("demo").scrollIntoView({behavior:"smooth"});
 }
 function requestDemo(){
- document.getElementById("demoMessage").textContent=
- "Demo request section ready — connect your approved contact form or business email here.";
+ document.getElementById("demoMessage").textContent="Start an instant, no-obligation workflow demo in the OneCore AI Console below. No payment or external action is triggered.";
+ document.getElementById("ai-console").scrollIntoView({behavior:"smooth"});
+ document.getElementById("onecoreTask").focus({preventScroll:true});
 }
 
 /* CINEMATIC PARALLAX */
@@ -1375,7 +1376,7 @@ function openBusinessDashboard(index){
  document.getElementById("bizDashDesc").textContent=b[1];
  document.getElementById("bizDashOverlay").classList.add("open");
  document.body.style.overflow="hidden";
- showBusinessTab("overview",document.querySelector("#bizDashTabs button"));
+ showBusinessTab("demo",document.querySelector("#bizDashTabs button"));
 }
 function closeBusinessDashboard(){document.getElementById("bizDashOverlay").classList.remove("open");document.body.style.overflow="";}
 function showBusinessTab(tab,button){
@@ -1383,9 +1384,10 @@ function showBusinessTab(tab,button){
  if(button)button.classList.add("active");
  const name=businesses[activeBusinessIndex][0];
  const body=document.getElementById("bizDashBody");
- const demo='<span class="bizDashTag">DEMO PREVIEW • SAMPLE VALUES, NOT LIVE BUSINESS DATA</span>';
+ const demo='<span class="bizDashTag">DEMO WORKSPACE • LIVE AI RESPONSE, NO EXTERNAL ACTIONS</span>';
  const panels={
- overview:demo+'<div class="bizDashGrid"><div class="bizDashMetric"><small>Open Tasks</small><strong>08</strong><em>Sample preview</em></div><div class="bizDashMetric"><small>AI Agents</small><strong>04</strong><em>Concept setup</em></div><div class="bizDashMetric"><small>Leads / Requests</small><strong>24</strong><em>Sample preview</em></div><div class="bizDashMetric"><small>Workflow Health</small><strong>—</strong><em>Connect live data</em></div></div><div class="bizDashPanel"><h3>Business workspace</h3><p>'+name+' workspace is ready for configuration. Connect approved business data and integrations before treating any figures or activity as real.</p><ul><li>Review tasks and assign an AI agent</li><li>Set approval rules for external actions</li><li>Connect CRM, email, payments or operations tools as needed</li></ul></div>',
+ demo:demo+'<div class="bizDashPanel"><h3>Try a real business workflow</h3><p>Describe one task this business needs. OneCore will prepare a tailored workflow, practical deliverables, required integrations and verification steps. It will not send messages or change external systems.</p><textarea id="bizDemoTask" maxlength="12000" style="width:100%;min-height:120px;margin:12px 0;padding:13px;border-radius:10px;border:1px solid #315572;background:#061426;color:#fff" placeholder="Example: Find the best-fit customer segments for my business, create a lead qualification checklist and draft a first-contact message."></textarea><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="primary" onclick="runBusinessDemo()">RUN MY DEMO →</button><button type="button" class="bizDashClose" onclick="loadBusinessDemoExample()">LOAD EXAMPLE</button></div><div id="bizDemoStatus" role="status" style="margin-top:12px;color:#ffd77a;font-size:12px"></div><pre id="bizDemoOutput" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:14px;padding:16px;border-radius:12px;background:#041326;border:1px solid #1d405b;color:#d5e7f7;font:13px/1.7 inherit;display:none"></pre></div><div class="bizDashPanel"><h3>What this demo proves</h3><ul><li>AI-generated workflow tailored to '+name+'</li><li>Practical steps and outputs to review</li><li>Clear integration gaps and approval requirements</li><li>No fake customer counts, revenue or completed external actions</li></ul></div>',
+ overview:demo+'<div class="bizDashGrid"><div class="bizDashMetric"><small>Open Tasks</small><strong>—</strong><em>Connect task source</em></div><div class="bizDashMetric"><small>Connected Agents</small><strong>0</strong><em>No live agents connected</em></div><div class="bizDashMetric"><small>Qualified Leads</small><strong>—</strong><em>Connect CRM / lead source</em></div><div class="bizDashMetric"><small>Workflow Health</small><strong>—</strong><em>Monitoring not connected</em></div></div><div class="bizDashPanel"><h3>Business workspace</h3><p>'+name+' workspace. Live business data and external integrations are not connected yet.</p><ul><li>Run a tailored AI demo in Demo Studio</li><li>Track local task notes in Tasks</li><li>Connect CRM, email, payments or operations tools before using live business data</li></ul></div>',
  agents:demo+'<div class="bizDashPanel"><h3>AI Agent Team</h3><ul><li>Research Agent — gathers approved business information</li><li>Operations Agent — prepares and tracks workflows</li><li>Customer Agent — drafts customer responses for review</li><li>Reporting Agent — prepares performance summaries</li></ul><p>Agents are currently presented as configurable concepts. Live execution requires connected tools and permissions.</p></div>',
  tasks:'<div class="bizDashPanel"><h3>Task Queue</h3><p>Tasks are saved in this browser for this business workspace. They are not synced to a cloud database or executed automatically.</p><div class="bizDashTask"><input id="bizNewTask" maxlength="240" placeholder="Enter a task for this business"><button onclick="addBusinessTask()">Add task</button></div><div id="bizTaskFeedback" style="color:#75e8b0;margin-top:10px;font-size:12px"></div><div id="bizTaskList" style="margin-top:14px"></div></div>',
  customers:demo+'<div class="bizDashPanel"><h3>Leads & Customers</h3><p>Customer records will appear here after a CRM or approved customer source is connected.</p><ul><li>Lead capture: Not connected</li><li>Customer database: Not connected</li><li>Follow-up queue: Awaiting setup</li></ul></div>',
@@ -1396,6 +1398,30 @@ function showBusinessTab(tab,button){
  body.innerHTML=panels[tab]||panels.overview;
  if(tab==="tasks")renderBusinessTasks();
 }
+function loadBusinessDemoExample(){
+ const box=document.getElementById("bizDemoTask");if(!box)return;
+ const examples={
+ "AI Revenue Workforce":"For my business, define the ideal customer profile, identify public-source lead research criteria, create a lead qualification scorecard, draft a personalized first-contact email and design a simple pipeline from prospect to customer. Do not invent leads or send messages.",
+ "Real Estate Sales AI":"Create a buyer lead qualification workflow for my property business, including enquiry questions, viewing follow-up templates, lead scoring and a weekly sales pipeline report.",
+ "Hotel Operations AI":"Design a guest enquiry-to-checkout service workflow with request triage, housekeeping coordination, service recovery reply drafts and daily operations checks.",
+ "E-commerce Operations AI":"Create an order-to-delivery support workflow covering order status enquiries, returns triage, customer response templates and daily exception reporting.",
+ "Marketing Operations AI":"Create a 30-day organic marketing plan for my business with target audience, content themes, platform-specific post drafts, lead capture steps and measurement."};
+ box.value=examples[businesses[activeBusinessIndex][0]]||("Build an end-to-end workflow for "+businesses[activeBusinessIndex][0]+". Identify the inputs, step-by-step process, useful outputs, customer acquisition opportunities, risks, approval points and integrations needed. Clearly distinguish what can be done now from blocked external actions.");
+}
+async function runBusinessDemo(){
+ const input=document.getElementById("bizDemoTask"),status=document.getElementById("bizDemoStatus"),output=document.getElementById("bizDemoOutput");
+ const task=(input?.value||"").trim();if(!task){status.textContent="Describe the business task first.";return;}
+ const module=businesses[activeBusinessIndex][0];status.textContent="Running AI workflow for "+module+"…";output.style.display="none";output.textContent="";
+ const button=document.querySelector("#bizDashBody button[onclick=\"runBusinessDemo()\"]");if(button){button.disabled=true;button.textContent="RUNNING…";}
+ try{
+  const response=await fetch("/api/onecore",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task,capability:"Business-specific demo workflow",module,sensitive:false})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||"AI service unavailable");
+  output.textContent=String(data.output||"No AI response was returned.");output.style.display="block";
+  status.textContent="AI response generated. Status: "+String(data.status||"AI-assisted only")+". No external business action was executed.";
+ }catch(error){status.textContent="Demo could not run: "+String(error.message||error)+". Check AI backend configuration and try again.";
+ }finally{if(button){button.disabled=false;button.textContent="RUN MY DEMO →";}}
+}
+
 function businessTaskKey(){return "nexora-onecore-tasks-v1-"+activeBusinessIndex;}
 function readBusinessTasks(){
  try{return JSON.parse(localStorage.getItem(businessTaskKey())||"[]");}catch(e){return [];}
