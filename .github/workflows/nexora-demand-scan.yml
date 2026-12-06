@@ -1,6 +1,8 @@
 name: Nexora Global Demand Scan and Launch Workplans
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: "30 2 * * *" # 08:00 Asia/Kolkata
