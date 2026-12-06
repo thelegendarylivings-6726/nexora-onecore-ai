@@ -10,7 +10,7 @@ class OneCoreModuleContractTests(unittest.TestCase):
         cls.api = (ROOT / "api" / "onecore.js").read_text(encoding="utf-8")
         cls.page = (ROOT / "index.html").read_text(encoding="utf-8")
         cls.api_names = set(re.findall(r'^\s{2}"([^"]+)":', cls.api, re.M))
-        block = re.search(r'const businesses=\[(.*?)\n\];', cls.page, re.S)
+        block = re.search(r'const businesses=\[(.*?)\s*\];', cls.page, re.S)
         if not block:
             raise AssertionError("Frontend business registry was not found")
         cls.page_names = set(re.findall(r'^\s*\["([^"]+)"\s*,', block.group(1), re.M))
